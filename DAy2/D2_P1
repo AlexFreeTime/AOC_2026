@@ -1,0 +1,50 @@
+import enum
+import os
+
+class NextColor(enum.Enum):
+    r = 0
+    o = 1
+    y = 2
+    g = 3
+    b = 4
+    v = 5
+
+#def bullshit2(input):
+#    distance = 0
+#    print("bullshit2")
+#    with open(input) as f:
+#        print("open")
+#        while True:
+#            char = f.read(1)
+#            print(char)
+#            if char:
+#                yield char
+#            else:
+#                return
+#    return
+def bullshit2(input):
+    print("test")
+    distance = 0
+    precedent = NextColor.r
+    with open("Day2/input.txt", "r") as file:
+        while True:
+            c = file.read(1)
+            if not c:
+                print("End of file")
+                break
+            next = getattr(NextColor, c)
+            stepLength = (next.value - precedent.value) % 6
+            distance += stepLength % 6 if stepLength != 0 else 6
+            precedent = next
+            print("Read a character:", c)
+    print("Total distance:", distance)
+
+def bullshit2ElectricBoogaloo(input):
+    with open("Day2/input.txt", "r") as file:
+        values = file.read()
+        print(values.count('r')*6 + (values.count('v')*6-1) + values.count('b') *6 -1 + values.count('g') *6 -1 +  (values.count('y')*6-1)  + (values.count('o')*6-1))
+        # LGTM
+        print(len(values)*6-5)
+
+#bullshit2("Day2/input.txt")
+bullshit2ElectricBoogaloo("Day2/input.txt")
